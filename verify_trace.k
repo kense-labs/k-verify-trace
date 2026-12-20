@@ -1,7 +1,7 @@
 namespace verify_trace;
 
 import std;
-import .internal.core;
+import .internal.verify_trace_core;
 
 struct TraceNorm {
     has_base: bool = false,
@@ -25,7 +25,7 @@ fn trace_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn normalize_event(tr: TraceNorm&, ts: i64, kind: i64) -> NormEvent {
-    if ts < 0 || !core::valid_event_kind(kind) {
+    if ts < 0 || !verify_trace_core::valid_event_kind(kind) {
         return NormEvent { ok: false, rc: 1, .. };
     }
     if !tr.has_base {

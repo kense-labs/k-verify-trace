@@ -1,4 +1,4 @@
-namespace core;
+namespace verify_trace_core;
 
 import std;
 
