@@ -1,6 +1,6 @@
 # k-verify-trace
 
-K0878 · 执行轨迹规范化 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0878 · 执行轨迹规范化 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 执行轨迹规范化器，将绝对时间戳平移为相对基线零点偏移，严格拒绝时钟倒退与非法事件类型。
 
@@ -11,7 +11,7 @@ K0878 · 执行轨迹规范化 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) ·
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import verify_trace;`：
 
 ```sh
-k add kense-labs/k-verify-trace --version "^0.1.0"
+k add kense-labs/k-verify-trace --version "^0.1.1"
 k lock
 k audit
 ```
