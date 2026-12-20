@@ -11,5 +11,8 @@ fn main() {
     let rev = verify_trace::normalize_event(tr, 1010, 2);
     assert(!rev.ok && rev.rc == 2 && tr.count == 2);
     assert(verify_trace::trace_diagnostic(rev.rc) == "non_monotonic_timestamp");
+    assert(verify_trace::trace_diagnostic(99) == "unknown_error");
+    let e1 = verify_trace::normalize_event(tr, -1, 1);
+    assert(!e1.ok && e1.rc == 1);
     print("E2E OK");
 }
