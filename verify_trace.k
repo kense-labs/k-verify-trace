@@ -17,14 +17,14 @@ struct NormEvent {
     seq:    i64  = 0,
 }
 
-fn trace_diagnostic(rc: i64) -> const u8[:] {
+inline fn trace_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_event_kind_or_ts"; }
     if rc == 2 { return "non_monotonic_timestamp"; }
     return "unknown_error";
 }
 
-fn normalize_event(tr: TraceNorm&, ts: i64, kind: i64) -> NormEvent {
+inline fn normalize_event(tr: TraceNorm&, ts: i64, kind: i64) -> NormEvent {
     if ts < 0 || !verify_trace_core::valid_event_kind(kind) {
         return NormEvent { ok: false, rc: 1, .. };
     }
